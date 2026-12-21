@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم نور | PIZZA NOUR - طعم البيتزا الأصلي</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Cairo Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+
+  <script>
+    const categoryIcons = {
+      all: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="11.5" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+      specials: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M12 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.1l6.2-.9L12 2.5z" fill="#FBC02D" stroke="#D32F2F" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+      chicken: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M14.5 4.5c2.8-1.5 6.2.4 5.7 3.5-.3 2-1.8 3.6-3.7 4.7l-3.6 2.1-3.4-3.4 2.1-3.6c.7-1.3 1.7-2.5 3.1-3.3z" fill="#FFB300" stroke="#111111" stroke-width="1.3"/><path d="M9.6 11.4L5.2 15.8c-.9.9-.9 2.3 0 3.1.9.9 2.2.9 3.1 0l1.1-1.1 1.1 1.1c.6.6 1.5.6 2.1 0 .6-.6.6-1.5 0-2.1l-1.1-1.1 2.1-2.1" stroke="#FBC02D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      meat: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M4.5 14.5c0-4.4 3.8-8 8.8-8 3.8 0 6.2 2 6.2 4.8 0 3.5-3.2 6.2-7.3 7.1-3.7.8-7.7-.2-7.7-3.9z" fill="#E53935" stroke="#FBC02D" stroke-width="1.4"/><ellipse cx="14.6" cy="11.3" rx="2" ry="1.4" fill="#FFF3E0"/><path d="M8.5 12.2c1.2-.8 2.4-1 3.5-.7" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+      seafood: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M17.5 6.5c-3.5-2.5-8.8-1.5-10.7 2.4-1.2 2.5-.3 5.5 2.1 7l2.5-2.2c-1.1-.9-1.5-2.4-.9-3.7.8-1.7 3.3-2.3 5-1.1l2 2.1 1.7-1.6-1.7-1.8z" fill="#FF7043" stroke="#FBC02D" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.5 19.5c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 5 0" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      cheese: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M3 16.5L18.5 5.5c1.3 2.7 2.2 6.2 2.5 10.5-1.4-.4-2.4.4-2.9 1.7-.4 1.1-1.3 1.8-2.4 1.8-1.1 0-1.9-.7-2.3-1.8-.4-1.1-1.3-1.8-2.4-1.8-1.1 0-2 .8-2.4 2-.3.9-1.1 1.5-2.1 1.5-1.2 0-2-.8-2.3-1.9L3 16.5z" fill="#FBC02D" stroke="#FFB300" stroke-width="1.3" stroke-linejoin="round"/><circle cx="15.5" cy="11.2" r="1.4" fill="#E53935"/><circle cx="11.2" cy="13.5" r="1.1" fill="#D32F2F"/></svg>`,
+      fteer: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="5.5" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.4"/><path d="M5.5 12c2.2 1.4 10.8 1.4 13 0" stroke="#92400E" stroke-width="1.5" stroke-linecap="round"/><path d="M6.8 14.7c2.4 1.3 8.2 1.3 10.4 0" stroke="#D32F2F" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      sweet: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M4.5 14.5c0-4.2 3.4-7.5 7.5-7.5s7.5 3.3 7.5 7.5c0 2.5-1.8 4.5-4.3 4.5H8.8c-2.5 0-4.3-2-4.3-4.5z" fill="#78350F" stroke="#FBC02D" stroke-width="1.4"/><path d="M7.5 12.2c1.4-2.2 6.8-2.2 9 0" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="6.2" r="1.8" fill="#E53935"/></svg>`
+    };
+  </script>
+</head>
+<body class="bg-[#111111] text-white antialiased">
+
+  <!-- الهيدر وشريط التنقل العلوي -->
+  <header class="sticky top-0 z-40 bg-[#111111]/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#D32F2F] flex items-center justify-center font-black text-lg border-2 border-[#FBC02D] shrink-0">
+          نور
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-wide leading-tight">
+            مطعم <span class="text-[#FBC02D]">نور</span> | PIZZA NOUR
+          </h1>
+          <p class="text-xs text-gray-400">منيا القمح - أمام أرض المولد - بجوار علاء الحلابي</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="openContactModal()"
+          class="hidden sm:inline-flex items-center gap-2 bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold px-4 py-2 rounded-xl transition text-sm">
+          اطلب الآن
+        </button>
+
+        <button type="button" onclick="toggleCart()"
+          class="relative bg-[#1A1A1A] hover:bg-[#262626] border border-white/15 px-4 py-2 rounded-xl flex items-center gap-2 transition">
+          <span class="font-bold text-sm">السلة</span>
+          <span id="cartCount" class="bg-[#FBC02D] text-[#111111] font-black text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي (Hero) -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-[#1A1A1A] to-[#111111] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-5 text-center md:text-right">
+        <span class="inline-block bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-4 py-1 rounded-full text-sm font-bold">
+          أفضل بيتزا وفطير شرقي في منيا القمح
+        </span>
+        <h2 class="text-4xl md:text-5xl font-black leading-tight">
+          نور - <span class="text-[#FBC02D]">طعم البيتزا الأصلي</span>
+        </h2>
+        
+        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+          <a href="#menu"
+            class="bg-[#FBC02D] hover:bg-[#f9a825] text-[#111111] font-black px-6 py-3 rounded-xl transition">
+            تصفح المنيو
+          </a>
+          <button type="button" onclick="openContactModal()"
+            class="bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold px-6 py-3 rounded-xl transition">
+            اطلب الآن
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-4">
+        <div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
+            <h3 class="text-2xl font-black text-[#FBC02D] mt-2">ساندوتش عظميتو</h3>
+            <p class="text-sm text-gray-300 mt-1">عجين طازج + صوص كونكاسيه + خضروات + ٣ قطع مسحب + صوص الشيدر اللذيذ</p>
+          </div>
+          <button type="button" onclick="jumpToSpecials()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
+            أضف للسلة
+          </button>
+        </div>
+
+        <div class="bg-[#1A1A1A] border border-[#FBC02D]/40 rounded-3xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold bg-[#FBC02D] text-[#111111] px-2.5 py-0.5 rounded-full">مميز</span>
+            <h3 class="text-2xl font-black text-white mt-2">بيتزا حروف جبنة</h3>
+            <p class="text-sm text-gray-300 mt-1">حواف محشية جبنة طبيعية غنية لطعم لا يقاوم في كل قطعة</p>
+          </div>
+          <button type="button" onclick="openContactModal()" class="shrink-0 bg-[#FBC02D] hover:bg-[#f9a825] text-[#111111] text-xs font-bold px-3.5 py-2.5 rounded-xl">
+            اطلب الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- شريط التبويبات -->
+  <section class="bg-[#151515] border-b border-white/10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div id="filterTabs" class="flex flex-wrap gap-2"></div>
+      <span class="text-xs text-gray-400">تحت إشراف دكتور علوم أغذية - دكتور ممدوح عبد الغني</span>
+    </div>
+  </section>
+
+  <!-- حاوية الأقسام -->
+  <main id="menu" class="py-10">
+    <div id="menuSections" class="space-y-12"></div>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="bg-[#0B0B0B] border-t border-white/10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-center md:text-right">
+      <div class="space-y-2">
+        <h3 class="text-xl font-black text-[#FBC02D]">مطعم نور | PIZZA NOUR</h3>
+        <p class="text-sm text-gray-300">منيا القمح - أمام أرض المولد - بجوار علاء الحلابي</p>
+        <p class="text-xs text-gray-400 pt-1">تحت إشراف دكتور علوم أغذية - دكتور ممدوح عبد الغني</p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-white">أرقام التواصل والطلبات</h4>
+        <div class="flex flex-col gap-1 text-sm text-gray-300">
+          <a href="tel:0553666095" class="hover:text-[#FBC02D] transition" dir="ltr">0553666095</a>
+          <a href="tel:01015464693" class="hover:text-[#FBC02D] transition" dir="ltr">01015464693</a>
+          <span class="text-xs text-green-400 font-bold" dir="ltr">واتساب الطلبات: 01155440552</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-bold text-white">اطلب بسهولة</h4>
+        <button type="button" onclick="openContactModal()" class="bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+          عرض أرقام التواصل
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-white/5 text-center py-4 text-xs text-gray-500">
+      © جميع الحقوق محفوظة - مطعم نور | PIZZA NOUR
+    </div>
+  </footer>
+
+  <!-- السلة الجانبية -->
+  <div id="cartOverlay" onclick="toggleCart()" class="hidden fixed inset-0 bg-black/70 z-40"></div>
+  <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#161616] border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <h3 class="text-lg font-black text-[#FBC02D]">سلة الطلبات</h3>
+      <button type="button" onclick="toggleCart()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <div class="p-4 border-t border-white/10 space-y-3 bg-[#121212]">
+      <div class="flex items-center justify-between font-bold text-lg">
+        <span>الإجمالي:</span>
+        <span class="text-[#FBC02D]"><span id="cartTotal">0</span> ج.م</span>
+      </div>
+
+      <div>
+        <label for="customerPhone" class="block text-xs text-gray-300 mb-1">
+          رقم هاتف العميل <span class="text-[#D32F2F] font-black">*</span>
+        </label>
+        <input type="tel" id="customerPhone" required inputmode="tel" dir="ltr" placeholder="010xxxxxxxx"
+          class="w-full px-3 py-2 rounded-xl bg-[#222] text-white border border-white/15 focus:border-[#FBC02D] focus:outline-none text-sm text-right">
+      </div>
+
+      <div>
+        <label for="customerAddress" class="block text-xs text-gray-300 mb-1">
+          العنوان بالتفصيل <span class="text-[#D32F2F] font-black">*</span>
+        </label>
+        <textarea id="customerAddress" required rows="2" placeholder="الشارع، رقم العمارة، الدور، أقرب علامة..."
+          class="w-full px-3 py-2 rounded-xl bg-[#222] text-white border border-white/15 focus:border-[#FBC02D] focus:outline-none text-sm"></textarea>
+      </div>
+
+      <div>
+        <label for="customerNotes" class="block text-xs text-gray-300 mb-1">ملاحظات إضافية (اختياري)</label>
+        <textarea id="customerNotes" rows="2" placeholder="مثلاً: بدون زيتون، زيادة شيدر..."
+          class="w-full px-3 py-2 rounded-xl bg-[#222] text-white border border-white/15 focus:border-[#FBC02D] focus:outline-none text-sm"></textarea>
+      </div>
+
+      <button type="button" onclick="checkoutWhatsApp()"
+        class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-3 rounded-xl transition text-sm">
+        إرسال الطلب عبر واتساب (01155440552)
+      </button>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="openSummaryModal()"
+          class="bg-white/10 hover:bg-white/15 text-gray-200 font-bold py-2 rounded-xl text-xs transition">
+          نسخ ملخص الطلب
+        </button>
+        <button type="button" onclick="clearCart()"
+          class="bg-[#D32F2F]/20 hover:bg-[#D32F2F]/30 text-[#ff8a80] font-bold py-2 rounded-xl text-xs transition">
+          تفريغ السلة
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- نافذة اطلب الآن -->
+  <div id="contactModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#1A1A1A] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
+      <h3 class="text-xl font-black text-[#FBC02D]">اطلب الآن من مطعم نور</h3>
+      <p class="text-sm text-gray-300">منيا القمح - أمام أرض المولد - بجوار علاء الحلابي</p>
+
+      <div class="space-y-3">
+        <div class="bg-[#242424] p-3 rounded-2xl flex justify-between items-center gap-2">
+          <div class="text-right">
+            <span class="font-bold text-white block" dir="ltr">0553666095</span>
+            <span class="text-[11px] text-gray-400">هاتف أرضي</span>
+          </div>
+          <a href="tel:0553666095" class="bg-[#D32F2F] hover:bg-[#b71c1c] text-white px-4 py-1.5 rounded-lg text-xs font-bold shrink-0">اتصال</a>
+        </div>
+
+        <div class="bg-[#242424] p-3 rounded-2xl flex justify-between items-center gap-2">
+          <div class="text-right">
+            <span class="font-bold text-white block" dir="ltr">01015464693</span>
+            <span class="text-[11px] text-gray-400">اتصال فقط (بدون واتساب)</span>
+          </div>
+          <a href="tel:01015464693" class="bg-[#D32F2F] hover:bg-[#b71c1c] text-white px-4 py-1.5 rounded-lg text-xs font-bold shrink-0">اتصال</a>
+        </div>
+
+        <div class="bg-[#242424] p-3 rounded-2xl flex justify-between items-center gap-2 border border-green-500/30">
+          <div class="text-right">
+            <span class="font-bold text-white block" dir="ltr">01155440552</span>
+            <span class="text-[11px] text-green-400 font-bold">واتساب الطلبات</span>
+          </div>
+          <button type="button" onclick="openDirectWhatsApp('201155440552')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold shrink-0">واتساب</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeContactModal()"
+        class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-gray-200 text-sm font-bold">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة نسخ ملخص الطلب -->
+  <div id="summaryModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#1A1A1A] border border-white/15 rounded-3xl max-w-md w-full p-6 space-y-4">
+      <h3 class="text-lg font-black text-[#FBC02D]">ملخص الطلب للنسخ</h3>
+      <textarea id="summaryText" rows="8" readonly
+        class="w-full p-3 rounded-2xl bg-[#111111] text-gray-200 border border-white/15 text-xs leading-relaxed"></textarea>
+      <div class="flex gap-2">
+        <button type="button" onclick="copyOrderSummary()" class="flex-1 bg-[#FBC02D] text-[#111111] font-black py-2.5 rounded-xl text-sm">نسخ الملخص</button>
+        <button type="button" onclick="closeSummaryModal()" class="px-4 bg-white/10 text-white font-bold py-2.5 rounded-xl text-sm">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1A1A1A] border border-[#FBC02D] text-white px-5 py-2.5 rounded-2xl shadow-2xl text-sm font-bold">
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const categories = [
+      { id: 'all', name: 'الكل' },
+      { id: 'specials', name: 'جديد / عظميتو' },
+      { id: 'chicken', name: 'بيتزا الفراخ' },
+      { id: 'meat', name: 'بيتزا اللحوم' },
+      { id: 'seafood', name: 'بيتزا السي فود' },
+      { id: 'cheese', name: 'بيتزا الجبن' },
+      { id: 'fteer', name: 'الفطير الشرقي' },
+      { id: 'sweet', name: 'الفطير الحلو' }
+    ];
+
+    const menuItems = [
+      { id: 101, category: 'specials', name: 'ساندوتش عظميتو', desc: 'عجين طازج + صوص كونكاسيه + خضروات + ٣ قطع مسحب + صوص الشيدر اللذيذ', sizes: { 'ساندوتش': 160 } },
+
+      // بيتزا الفراخ (CHIKEN PIZZA)
+      { id: 1, category: 'chicken', name: 'ستربس', desc: 'ستربس + موتزاريلا + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 2, category: 'chicken', name: 'تشيكن لافرز', desc: 'ستربس + شيش + موتزاريلا + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 3, category: 'chicken', name: 'تشيكن نور', desc: 'ستربس + شيش + ٣ نوع جبنة', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 4, category: 'chicken', name: 'فاهيتا فراخ', desc: 'فراخ + بصل + فلفل + زيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 5, category: 'chicken', name: 'تشيكن باربكيو', desc: 'فراخ بصوص الباربكيو المدخن', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 6, category: 'chicken', name: 'تشيكن رانش', desc: 'صوص الرانش', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 7, category: 'chicken', name: 'فراخ شاورما', desc: 'شاورما فراخ + موتزاريلا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 8, category: 'chicken', name: 'فراخ شيش', desc: 'فراخ شيش + موتزاريلا + فلفل + زيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 9, category: 'chicken', name: 'بيستو تشكن', desc: 'قطع دجاج بصوص البيستو', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 10, category: 'chicken', name: 'تشيكن هالبينو', desc: 'دجاج بطعم فلفل الهالبينو الحار', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 11, category: 'chicken', name: 'تشيكن ريحان', desc: 'تشيكن ريحان + موتزاريلا', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 12, category: 'chicken', name: 'بيتزا كوردن بلو', desc: 'كوردن بلو + موتزاريلا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 13, category: 'chicken', name: 'بيتزا بانيه', desc: 'بانيه + موتزاريلا + فلفل + زيتون', sizes: { M: 170, L: 190, XL: 320 } },
+      { id: 14, category: 'chicken', name: 'سوبريم فراخ', desc: 'فراخ + بسطرمة + موتزاريلا + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 15, category: 'chicken', name: 'سوبر كرانشي', desc: 'ستربس + بسطرمة + موتزاريلا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 16, category: 'chicken', name: 'بيتزا بطاطس', desc: 'بطاطس + موتزاريلا', sizes: { M: 170, L: 190, XL: 300 } },
+
+      // بيتزا اللحوم (MEAT PIZZA)
+      { id: 17, category: 'meat', name: 'سجق', desc: 'سجق + موتزاريلا', sizes: { M: 180, L: 200, XL: 350 } },
+      { id: 18, category: 'meat', name: 'شاورما لحم', desc: 'شاورما لحم + موتزاريلا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 19, category: 'meat', name: 'بسطرمة', desc: 'بسطرمة + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 20, category: 'meat', name: 'لحم ستيك', desc: 'ستيك + موتزاريلا', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 21, category: 'meat', name: 'فاهيتا لحم', desc: 'لحم + بصل + فلفل وزيتون + موتزاريلا', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 22, category: 'meat', name: 'بيروني', desc: 'بيروني + موتزاريلا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 23, category: 'meat', name: 'هوت دوج', desc: 'هوت دوج + فلفل وزيتون + موتزاريلا', sizes: { M: 180, L: 200, XL: 330 } },
+      { id: 24, category: 'meat', name: 'برجر لحم بلدي', desc: 'برجر + بصل + موتزاريلا + زيتون', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 25, category: 'meat', name: 'بيتزا تانجو', desc: 'مشروم + بصل مكرمل + فلفل جابا', sizes: { M: 185, L: 210, XL: 350 } },
+      { id: 26, category: 'meat', name: 'سوبريم لحم', desc: 'مشروم + هوت دوج + بسطرمة + فلفل وزيتون', sizes: { M: 190, L: 210, XL: 350 } },
+      { id: 27, category: 'meat', name: 'بيتزا كاو بوي', desc: 'برجر + بيف بيكون + فلفل هالبينو + موتزاريلا', sizes: { M: 200, L: 225, XL: 370 } },
+
+      // بيتزا السي فود (SEA FOOD PIZZA)
+      { id: 28, category: 'seafood', name: 'جمبري', desc: 'جمبري + موتزاريلا + فلفل وزيتون', sizes: { M: 260, L: 300, XL: 450 } },
+      { id: 29, category: 'seafood', name: 'سي فود', desc: 'جمبري + سبيط + كابوريا', sizes: { M: 275, L: 300, XL: 475 } },
+      { id: 30, category: 'seafood', name: 'سي فود كافيار', desc: 'جمبري + سبيط + كابوريا + كافيار', sizes: { M: 275, L: 300, XL: 475 } },
+      { id: 31, category: 'seafood', name: 'تونة', desc: 'تونة + فلفل وزيتون', sizes: { L: 210, XL: 375 } },
+      { id: 32, category: 'seafood', name: 'أنشوجة', desc: 'أنشوجة + موتزاريلا', sizes: { L: 220 } },
+
+      // بيتزا الجبن (CHEESE PIZZA)
+      { id: 33, category: 'cheese', name: 'مارجريتا', desc: 'موتزاريلا', sizes: { M: 135, L: 145, XL: 270 } },
+      { id: 34, category: 'cheese', name: 'خضروات', desc: 'موتزاريلا + فلفل وزيتون', sizes: { M: 145, L: 155, XL: 290 } },
+      { id: 35, category: 'cheese', name: 'تشيز لافرز', desc: 'موتزاريلا + كيري + رومي', sizes: { M: 160, L: 170, XL: 320 } },
+      { id: 36, category: 'cheese', name: 'مشروم', desc: 'مشروم + موتزاريلا + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
+
+      // الفطير الشرقي (FTEER SHARKI)
+      { id: 37, category: 'fteer', name: 'فطيرة موزاريلا كيري', desc: 'فطير شرقي بحشوة كيري وموتزاريلا', sizes: { 'صاروخ': 90, 'عادي': 150, 'وش بيتزا': 175 } },
+      { id: 38, category: 'fteer', name: 'فطيرة مكس جبن', desc: 'فطير شرقي بتشكيلة أجبان غنية', sizes: { 'صاروخ': 100, 'عادي': 160, 'وش بيتزا': 185 } },
+      { id: 39, category: 'fteer', name: 'فطيرة سجق', desc: 'فطير شرقي بالسجق والجبن', sizes: { 'صاروخ': 120, 'عادي': 175, 'وش بيتزا': 200 } },
+      { id: 40, category: 'fteer', name: 'فطيرة لحمة مفرومة', desc: 'فطير شرقي باللحمة المفرومة', sizes: { 'صاروخ': 120, 'عادي': 175, 'وش بيتزا': 200 } },
+      { id: 41, category: 'fteer', name: 'فطيرة شاورما لحم', desc: 'فطير شرقي بشاورما اللحم', sizes: { 'صاروخ': 125, 'عادي': 190, 'وش بيتزا': 215 } },
+      { id: 42, category: 'fteer', name: 'فطيرة دونر كباب', desc: 'فطير شرقي بدونر الكباب', sizes: { 'صاروخ': 125, 'عادي': 190, 'وش بيتزا': 215 } },
+      { id: 43, category: 'fteer', name: 'فطيرة مكس لحوم', desc: 'فطير شرقي بتشكيلة لحوم', sizes: { 'صاروخ': 130, 'عادي': 180, 'وش بيتزا': 205 } },
+      { id: 44, category: 'fteer', name: 'فطيرة مكس مدخن', desc: 'فطير شرقي باللحوم المدخنة', sizes: { 'صاروخ': 125, 'عادي': 175, 'وش بيتزا': 200 } },
+      { id: 45, category: 'fteer', name: 'فطيرة تانجو', desc: 'فطير شرقي بخلطة تانجو', sizes: { 'صاروخ': 125, 'عادي': 175, 'وش بيتزا': 200 } },
+      { id: 46, category: 'fteer', name: 'فطيرة فراخ', desc: 'فطير شرقي بالفراخ والجبن', sizes: { 'صاروخ': 130, 'عادي': 180, 'وش بيتزا': 205 } },
+      { id: 47, category: 'fteer', name: 'فطيرة تشيكن رانش', desc: 'فطير شرقي بفراخ وصوص رانش', sizes: { 'صاروخ': 130, 'عادي': 185, 'وش بيتزا': 210 } },
+      { id: 48, category: 'fteer', name: 'فطيرة كاو بوي', desc: 'فطير شرقي بخلطة كاو بوي', sizes: { 'صاروخ': 140, 'عادي': 210, 'وش بيتزا': 235 } },
+
+      // الفطير الحلو
+      { id: 49, category: 'sweet', name: 'فطيرة بغاشة', desc: 'فطير حلو مقرمش بالسكر والعسل', sizes: { 'واحد': 80 } },
+      { id: 50, category: 'sweet', name: 'فطيرة شوكولاتة', desc: 'فطير حلو بالشوكولاتة الغنية', sizes: { 'واحد': 110 } },
+      { id: 51, category: 'sweet', name: 'فطيرة شوكولاتة مكسرات', desc: 'شوكولاتة مع مكسرات محمصة', sizes: { 'واحد': 150 } },
+      { id: 52, category: 'sweet', name: 'فطيرة شوكولاتة فواكه', desc: 'شوكولاتة مع قطع فواكه', sizes: { 'واحد': 150 } },
+      { id: 53, category: 'sweet', name: 'فطيرة شوكولاتة موز', desc: 'شوكولاتة مع شرائح الموز', sizes: { 'واحد': 130 } }
+    ];
+
+    const WHATSAPP_ORDER_NUMBER = '201155440552';
+    let activeCategory = 'all';
+    let cart = [];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function renderFilterTabs() {
+      const container = document.getElementById('filterTabs');
+      if (!container) return;
+
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat.id === activeCategory;
+        const icon = categoryIcons[cat.id] || '';
+        return `
+          <button type="button" onclick="selectCategory('${cat.id}')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition border ${
+              isActive
+                ? 'bg-[#FBC02D] text-[#111111] border-[#FBC02D]'
+                : 'bg-[#1A1A1A] text-gray-200 border-white/10 hover:border-[#FBC02D]/60'
+            }">
+            ${icon}
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderFilterTabs();
+      renderMenu();
+    }
+
+    function jumpToSpecials() {
+      selectCategory('specials');
+      const el = document.getElementById('menuSections');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuSections');
+      if (!container) return;
+
+      const visibleCategories = categories.filter(c => c.id !== 'all' && (activeCategory === 'all' || c.id === activeCategory));
+
+      container.innerHTML = visibleCategories.map(cat => {
+        const items = menuItems.filter(item => item.category === cat.id);
+        if (!items.length) return '';
+
+        return `
+          <section class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center gap-2.5 mb-5">
+              ${categoryIcons[cat.id] || ''}
+              <h3 class="text-2xl font-black text-white">${cat.name}</h3>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(item => {
+                const sizeEntries = Object.entries(item.sizes);
+                const firstSize = sizeEntries[0][0];
+                const firstPrice = sizeEntries[0][1];
+                return `
+                  <div class="bg-[#1A1A1A] border border-white/10 rounded-3xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <h4 class="text-lg font-black text-[#FBC02D]">${item.name}</h4>
+                        <span id="price-${item.id}" class="text-sm font-black bg-white/10 text-white px-3 py-1 rounded-full shrink-0">${firstPrice} ج.م</span>
+                      </div>
+                      <p class="text-xs text-gray-300 mt-2 leading-relaxed">${item.desc}</p>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div class="flex flex-wrap gap-1.5" id="sizes-${item.id}">
+                        ${sizeEntries.map(([sizeName, price], index) => `
+                          <button type="button" data-size="${sizeName}" data-price="${price}"
+                            onclick="selectItemSize(${item.id}, '${sizeName}', ${price}, this)"
+                            class="size-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                              index === 0
+                                ? 'bg-[#FBC02D] text-[#111111] border-[#FBC02D]'
+                                : 'bg-[#242424] text-gray-200 border-white/10 hover:border-[#FBC02D]/50'
+                            }">
+                            ${sizeName} (${price})
+                          </button>
+                        `).join('')}
+                      </div>
+
+                      <button type="button" onclick="addSelectedToCart(${item.id}, '${firstSize}', ${firstPrice})"
+                        id="add-btn-${item.id}"
+                        class="w-full bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-black py-2.5 rounded-xl text-sm transition">
+                        أضف للسلة
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function selectItemSize(itemId, sizeName, price, btnEl) {
+      const group = document.getElementById(`sizes-${itemId}`);
+      if (group) {
+        group.querySelectorAll('.size-btn').forEach(b => {
+          b.className = 'size-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-[#242424] text-gray-200 border-white/10 hover:border-[#FBC02D]/50';
+        });
+      }
+      if (btnEl) {
+        btnEl.className = 'size-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-[#FBC02D] text-[#111111] border-[#FBC02D]';
+      }
+      const priceEl = document.getElementById(`price-${itemId}`);
+      if (priceEl) priceEl.textContent = `${price} ج.م`;
+
+      const addBtn = document.getElementById(`add-btn-${itemId}`);
+      if (addBtn) {
+        addBtn.setAttribute('onclick', `addSelectedToCart(${itemId}, '${sizeName}', ${price})`);
+      }
+    }
+
+    function addSelectedToCart(itemId, sizeName, price) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+
+      const existing = cart.find(c => c.id === itemId && c.size === sizeName);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, size: sizeName, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة ${item.name} (${sizeName}) للسلة`);
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      showToast('تم تفريغ السلة');
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const itemsEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      if (countEl) countEl.textContent = totalQty;
+      if (totalEl) totalEl.textContent = totalPrice;
+
+      if (!itemsEl) return;
+      if (!cart.length) {
+        itemsEl.innerHTML = '<p class="text-center text-gray-400 text-sm py-10">السلة فارغة حالياً</p>';
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="bg-[#222] border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-white">${item.name}</h4>
+            <p class="text-xs text-gray-400">${item.size} • ${item.price} ج.م</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-[#D32F2F] text-white font-black text-sm">+</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white/15 text-white font-black text-sm">-</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (!drawer || !overlay) return;
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function buildOrderMessage() {
+      const phone = (document.getElementById('customerPhone')?.value || '').trim();
+      const address = (document.getElementById('customerAddress')?.value || '').trim();
+      const notes = (document.getElementById('customerNotes')?.value || '').trim();
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const lines = cart.map(item => `- ${item.name} (${item.size}) × ${item.qty} = ${item.price * item.qty} ج.م`);
+      return [
+        'طلب جديد من مطعم نور | PIZZA NOUR:',
+        ...lines,
+        `الإجمالي: ${totalPrice} ج.م`,
+        `رقم الهاتف: ${phone}`,
+        `العنوان: ${address}`,
+        notes ? `ملاحظات: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function validateCheckout() {
+      if (!cart.length) {
+        showToast('أضف أصنافاً إلى السلة أولاً');
+        return false;
+      }
+      const phoneInput = document.getElementById('customerPhone');
+      const addressInput = document.getElementById('customerAddress');
+      const phone = (phoneInput?.value || '').trim();
+      const address = (addressInput?.value || '').trim();
+
+      phoneInput?.classList.toggle('border-[#D32F2F]', !phone);
+      addressInput?.classList.toggle('border-[#D32F2F]', !address);
+
+      if (!phone || !address) {
+        showToast('برجاء إدخال رقم الهاتف والعنوان بالتفصيل');
+        return false;
+      }
+      return true;
+    }
+
+    function checkoutWhatsApp() {
+      if (!validateCheckout()) return;
+      const msg = encodeURIComponent(buildOrderMessage());
+      window.open(`https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function openDirectWhatsApp(number) {
+      window.open(`https://wa.me/${number}`, '_blank', 'noopener');
+    }
+
+    function openContactModal() {
+      document.getElementById('contactModal')?.classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal')?.classList.add('hidden');
+    }
+
+    function openSummaryModal() {
+      if (!cart.length) {
+        showToast('السلة فارغة');
+        return;
+      }
+      const ta = document.getElementById('summaryText');
+      if (ta) ta.value = buildOrderMessage();
+      document.getElementById('summaryModal')?.classList.remove('hidden');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal')?.classList.add('hidden');
+    }
+
+    function copyOrderSummary() {
+      const ta = document.getElementById('summaryText');
+      if (!ta) return;
+      ta.select();
+      document.execCommand('copy');
+      showToast('تم نسخ ملخص الطلب');
+    }
+
+    renderFilterTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
