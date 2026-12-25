@@ -34,6 +34,7 @@
       fraids: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><path d="M6.5 10l1.2 10h8.6l1.2-10H6.5z" fill="#D32F2F" stroke="#FBC02D" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V5.5M11 10V4M13.5 10V5M15.8 10V6.5" stroke="#FBC02D" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       hawawshi: `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#D97706" stroke="#FBC02D" stroke-width="1.4"/><path d="M5.5 12h13M8 8.5c2 1.2 6 1.2 8 0M8 15.5c2-1.2 6-1.2 8 0" stroke="#78350F" stroke-width="1.3" stroke-linecap="round"/></svg>`,
     };
+    
   </script>
 </head>
 <body class="bg-[#111111] text-white antialiased">
@@ -50,7 +51,9 @@
           <h1 class="text-lg sm:text-xl font-black tracking-wide leading-tight">
             مطعم <span class="text-[#FBC02D]">نور</span> | PIZZA NOUR
           </h1>
+           <p class="text-xs text-gray-400">تحت إشراف دكتور علوم أغذية - دكتور ممدوح عبد الغني</p>
           <p class="text-xs text-gray-400">منيا القمح - أمام أرض المولد - بجوار علاء الحلابي</p>
+      
         </div>
       </div>
 
@@ -114,21 +117,61 @@
 
         <!-- الكارت الثاني: أكلة مميزة منفصلة -->
         <div class="bg-[#1A1A1A] border border-[#FBC02D]/40 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
-          <img src="special2.png" alt="أكلة مميزة" class="w-full h-44 rounded-xl object-cover border border-[#FBC02D]/30" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Special+Item';" />
+          <img src="pudaa.webp" alt="أكلة مميزة" class="w-full h-44 rounded-xl object-cover border border-[#FBC02D]/30" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Special+Item';" />
           <div class="flex items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-black bg-[#FBC02D] text-[#111111] px-2.5 py-0.5 rounded-full">مميز</span>
-                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">180 ج.م</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">300 ج.م</span>
               </div>
-              <h3 class="text-xl font-black text-[#FBC02D] mt-1.5">المتكندره</h3>
-              <p class="text-xs text-gray-300 mt-1">اكتب وصف الأكلة الجديدة هنا</p>
+              <h3 class="text-xl font-black text-[#FBC02D] mt-1.5">بودا كراست</h3>
+              <p class="text-xs text-gray-300 mt-1">بيتزا من اختيارك باطراف هوت دوج</p>
             </div>
             <button type="button" onclick="addHeroSpecial2()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
               أضف للسلة
             </button>
           </div>
         </div>
+
+
+<!-- الاكله التالته  -->
+
+<div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+          <img src="crawn(1).webp" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">450 ج.م</span>
+              </div>
+              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">كراون كراست</h3>
+              <p class="text-sm text-gray-300 mt-1">بيتزا من اختيارك باطراف البرجر</p>
+            </div>
+            <button type="button" onclick="addHeroSpecial3()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+
+<!-- الاكله الرابعه -->
+
+<div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+          <img src="elnahl.webp" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">160 ج.م</span>
+              </div>
+              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">خليه نحل فور سيزون</h3>
+              <p class="text-sm text-gray-300 mt-1">عجينة قطنية محشوة جبن كيري، 4 نكهات: لوتس، شوكولاتة، عسل، وبيستاشيو.</p>
+            </div>
+            <button type="button" onclick="addHeroSpecial4()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -304,7 +347,29 @@
       { id: 'bowls', name: 'طاسة' },
       { id: 'fraids', name: 'بطاطس' },
       { id: 'hawawshi', name: 'حواوشي' },
+      { id: 'elnahl', name: 'خليه النحل' },
+
     ];
+
+
+
+// صور البانر
+const categoryBanners = {
+     chicken: 'frahkh.webp', 
+     meat: 'meat.jpeg',
+     seafood: 'seafood.webp',
+     cheese: 'gebn.webp',
+     fteer: 'hadek.webp',
+     sweet: 'fterhelw.webp',
+     creps: 'creps.webp',
+     calzone: 'calazone.webp',
+     pasta: 'pasta.webp',
+     bowls: 'meat.jpeg',       // مفيش صوره  
+     hawawshi: 'hawawshe.webp',
+     fraids: 'potatos.webp',
+     elnahl: 'elnahlsada.webp'
+
+};
 
     const menuItems = [
       // بيتزا الفراخ
@@ -348,7 +413,7 @@
       // بيتزا الجبن
       { id: 33, category: 'cheese', name: 'مارجريتا', desc: 'موتزاريلا', sizes: { M: 135, L: 145, XL: 270 } },
       { id: 34, category: 'cheese', name: 'خضروات', desc: 'موتزاريلا + فلفل وزيتون', sizes: { M: 145, L: 155, XL: 290 } },
-      { id: 35, category: 'cheese', name: 'تشيز لافرز', desc: 'موتزاريلا + كيري + رومي', sizes: { M: 160, L: 170, XL: 320 } },
+      { id: 35, category: 'cheese', name: 'تشيز لافرز', desc: 'موتزاريلا + كيري + رومي+اضافه جبنه ريكفورد حسب الطلب', sizes: { M: 160, L: 170, XL: 320 } },
       { id: 36, category: 'cheese', name: 'مشروم', desc: 'مشروم + موتزاريلا + فلفل وزيتون', sizes: { M: 185, L: 210, XL: 350 } },
 
       // الفطير الشرقي
@@ -433,17 +498,28 @@
       { id: 104, category: 'fraids', name: 'بطاطس ايطالي', desc: 'بطاطس مقرمشة على الطريقة الإيطالية', sizes: { 'واحد': 70 } },
 
       // الحواوشي
-      { id: 105, category: 'hawawshi', name: '1/4 لحمة سادة', desc: 'عيش بلدي طازج محشو ربع لحمة بلدي متبلة', sizes: { 'واحد': 230 } },
-      { id: 106, category: 'hawawshi', name: '1/4 لحمة وش بيتزا', desc: 'ربع لحمة بلدي متبلة مع وش بيتزا وموتزاريلا', sizes: { 'واحد': 260 } },
-      { id: 107, category: 'hawawshi', name: 'لقمة سجق (NEW)', desc: 'حواوشي سجق شرقي متبل (جديد)', sizes: { 'واحد': 230 } },
+      { id: 105, category: 'hawawshi', name: '1/4 لحمة سادة', desc: ' عجين طازج مع ربع كيلو لحمه بلدي متبله', sizes: { 'واحد': 230 } },
+      { id: 106, category: 'hawawshi', name: '1/4 لحمة وش بيتزا', desc: 'عجين طازج مع ربع لحمه بلدي متبله وش بيتزا +', sizes: { 'واحد': 260 } },
+      { id: 107, category: 'hawawshi', name: 'لقمة سجق ', desc: 'عجين طازج مع ربع سجق بلدي مع شرائح بصل وطماطم وفلفل متبلين', sizes: { 'واحد': 230 } },
       { id: 108, category: 'hawawshi', name: 'حواوشي مكس', desc: 'حواوشي مكس لحوم وجبن', sizes: { 'واحد': 260 } },
       { id: 109, category: 'hawawshi', name: 'مكس وش بيتزا', desc: 'حواوشي مكس مع وش بيتزا وموتزاريلا', sizes: { 'واحد': 310 } },
       { id: 110, category: 'hawawshi', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 230 } },
+
+
+
+// خليه النحل
+
+      { id: 115, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 230 } },
+      { id: 116, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 230 } },
+      { id: 117, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 286 } },
     ];
 
     const WHATSAPP_ORDER_NUMBER = '201155440552';
     let activeCategory = 'all';
     let cart = [];
+
+
+// الاكله الاولي
 
     function addHeroAzameto() {
       const item = { id: 101, name: 'ساندوتش عظميتو', size: 'ساندوتش', price: 160 };
@@ -457,8 +533,10 @@
       showToast(`تمت إضافة ${item.name} (${item.price} ج.م) للسلة`);
     }
 
+// الاكله التانيه
+
     function addHeroSpecial2() {
-      const item = { id: 111, name: 'المتكندره', size: 'واحد', price: 180 };
+      const item = { id: 112, name: 'بودا كراست', size: 'واحد', price: 300 };
       const existing = cart.find(c => c.id === item.id && c.size === item.size);
       if (existing) {
         existing.qty += 1;
@@ -468,6 +546,38 @@
       updateCartUI();
       showToast(`تمت إضافة ${item.name} (${item.price} ج.م) للسلة`);
     }
+
+
+// الاكله التالته
+
+
+function addHeroSpecial3() {
+      const item = { id: 113, name: 'كراون كراست', size: 'واحد', price: 450 };
+      const existing = cart.find(c => c.id === item.id && c.size === item.size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, size: item.size, price: item.price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة ${item.name} (${item.price} ج.م) للسلة`);
+    }
+
+
+
+function addHeroSpecial4() {
+      const item = { id: 114, name: 'عش النحل', size: 'واحد', price: 180 };
+      const existing = cart.find(c => c.id === item.id && c.size === item.size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, size: item.size, price: item.price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة ${item.name} (${item.price} ج.م) للسلة`);
+    }
+
+
 
     function renderFilterTabs() {
       const container = document.getElementById('filterTabs');
@@ -506,12 +616,33 @@
         const items = menuItems.filter(item => item.category === cat.id);
         if (!items.length) return '';
 
+
+
+// بانر بيتزا الفراخ
+
+
+       const bannerSrc = categoryBanners[cat.id];
+const bannerHTML = bannerSrc
+  ? `<div class="mb-6 rounded-2xl overflow-hidden border border-amber-500/30 shadow-lg bg-[#1a1a1a] max-w-4xl mx-auto">
+       <img src="${bannerSrc}" alt="${cat.name}" class="w-full h-64 sm:h-80 lg:h-96 object-cover object-center" onerror="this.parentElement.style.display='none'" />
+     </div>`
+  : '';
         return `
           <section class="max-w-7xl mx-auto px-4">
             <div class="flex items-center gap-2.5 mb-5">
               ${categoryIcons[cat.id] || ''}
               <h3 class="text-2xl font-black text-white">${cat.name}</h3>
             </div>
+
+ 
+            
+
+${bannerHTML}
+
+
+
+
+
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${items.map(item => {
                 const sizeEntries = Object.entries(item.sizes);
