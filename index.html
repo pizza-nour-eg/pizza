@@ -97,63 +97,39 @@
 
       
       <div class="flex flex-col gap-5">
-        <!-- الكارت الأول: عظميتو -->
-        <div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
-          <img src="azameto.png" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
-                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">160 ج.م</span>
-              </div>
-              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">ساندوتش عظميتو</h3>
-              <p class="text-sm text-gray-300 mt-1">عجين طازج + صوص كونكاسيه + خضروات + ٣ قطع مسحب + صوص الشيدر اللذيذ</p>
-            </div>
-            <button type="button" onclick="addHeroAzameto()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-              أضف للسلة
-            </button>
-          </div>
-        </div>
 
-        <!-- الكارت الثاني: أكلة مميزة منفصلة -->
-        <div class="bg-[#1A1A1A] border border-[#FBC02D]/40 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
-          <img src="pudaa.webp" alt="أكلة مميزة" class="w-full h-44 rounded-xl object-cover border border-[#FBC02D]/30" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Special+Item';" />
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-black bg-[#FBC02D] text-[#111111] px-2.5 py-0.5 rounded-full">مميز</span>
-                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">300 ج.م</span>
+
+
+        <!-- الكارت الأول: شيكاغو -->
+
+<div class="bg-[#1A1A1A] border border-[#FBC02D]/40 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+      <img src="shekaho(1).jpeg" alt="أكلة مميزة" class="w-full h-64 rounded-xl object-contain   border-[#FBC02D]/30" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Special+Item';" />
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-black bg-[#FBC02D] text-[#111111] px-2.5 py-0.5 rounded-full">مميز</span>
+          <span id="shikaho-price-badge" class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">450 ج.م</span>
               </div>
-              <h3 class="text-xl font-black text-[#FBC02D] mt-1.5">بودا كراست</h3>
-              <p class="text-xs text-gray-300 mt-1">بيتزا من اختيارك باطراف هوت دوج</p>
+              <h3 class="text-xl font-black text-[#FBC02D] mt-1.5">شيكاغو </h3>
+              <p class="text-xs text-gray-300 mt-1">عجين طازج مع لحم مفروم مع بيبروني مع نص مونزريلا مع صوص الكونكاسيه</p>
             </div>
-            <button type="button" onclick="addHeroSpecial2()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-              أضف للسلة
-            </button>
+           <div class="flex items-center justify-between flex-wrap gap-2 mt-3">
+  <div class="flex items-center gap-1.5">
+
+    <button type="button" onclick="selectShikahoSize('S', 250, this)" class="sh-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-white/15 bg-[#252525] text-gray-300">S</button>
+    <button type="button" onclick="selectShikahoSize('M', 450, this)" class="sh-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-[#FBC02D] bg-[#FBC02D] text-black">M</button>
+  </div>
+
+  <button type="button" onclick="addHeroSpecial5()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">
+    أضف للسلة
+  </button>
+</div>
           </div>
         </div>
 
 
-<!-- الاكله التالته  -->
+<!-- خليه النحل -->
 
-<div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
-          <img src="crawn(1).webp" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
-                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">450 ج.م</span>
-              </div>
-              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">كراون كراست</h3>
-              <p class="text-sm text-gray-300 mt-1">بيتزا من اختيارك باطراف البرجر</p>
-            </div>
-            <button type="button" onclick="addHeroSpecial3()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-              أضف للسلة
-            </button>
-          </div>
-        </div>
-
-<!-- الاكله الرابعه -->
 
 <div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
           <img src="elnahl.webp" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
@@ -171,6 +147,67 @@
             </button>
           </div>
         </div>
+
+
+
+
+<!-- عظميتو -->
+        <div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+          <img src="azameto.png" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">160 ج.م</span>
+              </div>
+              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">ساندوتش عظميتو</h3>
+              <p class="text-sm text-gray-300 mt-1">عجين طازج + صوص كونكاسيه + خضروات + ٣ قطع مسحب + صوص الشيدر اللذيذ</p>
+            </div>
+            <button type="button" onclick="addHeroAzameto()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                أضف للسلة
+            </button>
+        </div>
+    </div>
+    <!-- الكارت التالت: أكلة مميزة منفصلة -->
+    <div class="bg-[#1A1A1A] border border-[#FBC02D]/40 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+      <img src="pudaa.webp" alt="أكلة مميزة" class="w-full h-44 rounded-xl object-cover border border-[#FBC02D]/30" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Special+Item';" />
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-black bg-[#FBC02D] text-[#111111] px-2.5 py-0.5 rounded-full">مميز</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">300 ج.م</span>
+              </div>
+              <h3 class="text-xl font-black text-[#FBC02D] mt-1.5">بودا كراست</h3>
+              <p class="text-xs text-gray-300 mt-1">بيتزا من اختيارك باطراف هوت دوج</p>
+            </div>
+            <button type="button" onclick="addHeroSpecial2()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+        
+
+
+<!-- الكارت الرابع -->
+<div class="bg-[#1A1A1A] border border-[#D32F2F]/60 rounded-3xl p-4 flex flex-col gap-4 overflow-hidden">
+          <img src="crawn(1).webp" alt="ساندوتش عظميتو" class="w-full h-56 rounded-xl object-cover border border-[#FBC02D]/40" onerror="this.src='https://placehold.co/800x400/1A1A1A/FBC02D?text=Azameto+Sandwich';" />
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black bg-[#D32F2F] text-white px-2.5 py-0.5 rounded-full">NEW</span>
+                <span class="text-xs font-black bg-[#FBC02D]/15 text-[#FBC02D] border border-[#FBC02D]/40 px-2.5 py-0.5 rounded-full">450 ج.م</span>
+              </div>
+              <h3 class="text-2xl font-black text-[#FBC02D] mt-2">كراون كراست</h3>
+              <p class="text-sm text-gray-300 mt-1">بيتزا من اختيارك باطراف البرجر</p>
+            </div>
+            <button type="button" onclick="addHeroSpecial3()" class="shrink-0 bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+
+
+
 
       </div>
     </div>
@@ -348,6 +385,8 @@
       { id: 'fraids', name: 'بطاطس' },
       { id: 'hawawshi', name: 'حواوشي' },
       { id: 'elnahl', name: 'خليه النحل' },
+      { id: 'elnahl 2', name: 'خليه النحل (حلو)' },
+      { id: 'pin', name: 'بيتزا بدون حروف جبنه (pan)' },
 
     ];
 
@@ -509,9 +548,67 @@ const categoryBanners = {
 
 // خليه النحل
 
-      { id: 115, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 230 } },
-      { id: 116, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 230 } },
-      { id: 117, category: 'elnahl', name: 'فطيرة حواوشي (NEW)', desc: 'فطيرة حواوشي طازجة بحشوة مميزة (جديد)', sizes: { 'واحد': 286 } },
+{ id: 115, category: 'elnahl', name: 'خليه نحل  قطنيه ', desc: 'خليه قطنيه بالجبنه الكيري ' , sizes: { 'واحد': 125 } } ,
+{ id: 117, category: 'elnahl', name: 'خليه نحل قطنيه   ', desc: 'خليه قطنيه كيري مونزريلا', sizes: { 'واحد': 150 } },
+{ id: 116, category: 'elnahl', name: 'خليه نحل قطنيه   ', desc: 'خليه قطنيه باللحمه المفرومه ', sizes: { 'واحد': 170 } },
+
+
+// خليه النحل حلو
+
+
+{ id: 161, category: 'elnahl 2', name: 'خليه النحل (حلو) ', desc: 'خليه قطنيه كراميل ', sizes: { 'واحد': 160 } },
+{ id: 162, category: 'elnahl 2', name:'خليه النحل(حلو)', desc: 'خليه قطنيه عسل', sizes: { 'واحد': 140 } },
+{ id: 163, category: 'elnahl 2', name: 'خليه النحل(حلو)', desc: 'خليه قطنيه شيكولاته', sizes: { 'واحد': 160 } },
+{ id: 164, category: 'elnahl 2', name: 'خليه النحل(حلو)', desc: 'خليه قطنيه لوتس', sizes: { 'واحد': 160 } },
+{ id: 165, category: 'elnahl 2', name: 'خليه النحل(حلو)', desc: 'خليه قطنيه بيستاشيو', sizes: { 'واحد': 175 } },
+{ id: 166, category: 'elnahl 2', name: 'خليه النحل(حلو)', desc: 'خليه قطنيه كنافه نوتيلا', sizes: { 'واحد': 175 } },
+{ id: 167, category: 'elnahl 2', name: 'خليه النحل(حلو)', desc: 'خليه قطنيه شيكولاته بيضا', sizes: { 'واحد': 160 } },
+
+
+//  بيتزا بدون اطراف 
+// بيتزا بان //
+{ id: 118, category: 'pin', name: 'سجق', desc: 'سجق + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 119, category: 'pin', name: 'شاورما لحم', desc: 'شاورما لحم + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 120, category: 'pin', name: 'بسطرمة', desc: 'بسطرمة + فلفل وزيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 121, category: 'pin', name: 'لحم ستيك', desc: 'ستيك + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 122, category: 'pin', name: 'فاهيتا لحم', desc: 'لحم + بصل + فلفل وزيتون + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 123, category: 'pin', name: 'بيبروني', desc: 'بيبروني + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 124, category: 'pin', name: 'هوت دوج', desc: 'هوت دوج + فلفل وزيتون + موتزاريلا', sizes: { S: 100, M: 165, L: 185, XL: 300 } },
+{ id: 125, category: 'pin', name: 'برجر لحم بلدي', desc: 'برجر + بصل + موتزاريلا + زيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 126, category: 'pin', name: 'بيتزا تانجو', desc: 'مفروم + بصل مكرمل + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 127, category: 'pin', name: 'سوبريم لحم', desc: 'مفروم + هوت دوج + بسطرمة + فلفل وزيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 128, category: 'pin', name: 'بيتزا كاو بوي (NEW)', desc: 'برجر + بيف بيكون + فلفل هالبينو + موتزاريلا', sizes: { M: 190, L: 210, XL: 340 } },
+
+{ id: 129, category: 'pin', name: 'ستربس', desc: 'ستربس + موتزاريلا + فلفل وزيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 130, category: 'pin', name: 'تشيكن لافرز', desc: 'ستربس + شيش + موتزاريلا + فلفل وزيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 131, category: 'pin', name: 'تشيكن نور', desc: 'ستربس + شيش + 3 نوع جبنة', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 132, category: 'pin', name: 'فاهيتا فراخ', desc: 'فراخ + بصل + فلفل + زيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 133, category: 'pin', name: 'تشيكن باربكيو', desc: 'فراخ بصوص الباربكيو المدخن', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 134, category: 'pin', name: 'تشيكن رانش', desc: 'فراخ + صوص الرانش', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 135, category: 'pin', name: 'فراخ شاورما', desc: 'شاورما فراخ + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 136, category: 'pin', name: 'فراخ شيش', desc: 'فراخ شيش + موتزاريلا + فلفل + زيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 137, category: 'pin', name: 'بيستو تشيكن', desc: 'دجاج بقطع بصوص البيستو', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 138, category: 'pin', name: 'تشيكن هالبينو', desc: 'دجاج بقطع فلفل الهالبينو الحار', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 139, category: 'pin', name: 'تشيكن ريحان', desc: 'فراخ بالخلطة + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 140, category: 'pin', name: 'بيتزا كوردن بلو', desc: 'كوردن بلو + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 141, category: 'pin', name: 'بيتزا بانيه', desc: 'بانيه + موتزاريلا + فلفل + زيتون', sizes: { S: 100, M: 165, L: 180, XL: 300 } },
+{ id: 142, category: 'pin', name: 'سوبريم فراخ', desc: 'فراخ + بسطرمة + هوت دوج + فلفل وزيتون', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 143, category: 'pin', name: 'سوبر كرانشي', desc: 'ستربس + بسطرمة + موتزاريلا', sizes: { S: 100, M: 175, L: 190, XL: 320 } },
+{ id: 144, category: 'pin', name: 'بيتزا بطاطس', desc: 'بطاطس + موتزاريلا', sizes: { S: 100, M: 165, L: 180, XL: 300 } },
+
+{ id: 145, category: 'pin', name: 'جمبري', desc: 'جمبري + موتزاريلا + فلفل وزيتون', sizes: { M: 240, L: 280 } },
+{ id: 146, category: 'pin', name: 'سي فود', desc: 'جمبري + سبيط + كابوريا', sizes: { M: 250, L: 290 } },
+{ id: 147, category: 'pin', name: 'سي فود كافيار', desc: 'جمبري + سبيط + كابوريا + كافيار', sizes: { M: 260, L: 290 } },
+{ id: 148, category: 'pin', name: 'تونة', desc: 'تونة + فلفل وزيتون', sizes: { M: 200 } },
+{ id: 149, category: 'pin', name: 'أنشوجة', desc: 'أنشوجة + موتزاريلا', sizes: { M: 210 } },
+
+{ id: 150, category: 'pin', name: 'مارجريتا', desc: 'موتزاريلا', sizes: { S: 80, M: 120, L: 135, XL: 240 } },
+{ id: 151, category: 'pin', name: 'خضروات', desc: 'موتزاريلا + فلفل وزيتون', sizes: { S: 85, M: 125, L: 140, XL: 250 } },
+{ id: 152, category: 'pin', name: 'تشيز لافرز', desc: 'موتزاريلا + كيري + رومي', sizes: { S: 90, M: 130, L: 150, XL: 270 } },
+{ id: 153, category: 'pin', name: 'مشروم', desc: 'مشروم + موتزاريلا + فلفل وزيتون', sizes: { S: 100, M: 170, L: 190, XL: 350 } },
+
+
+
     ];
 
     const WHATSAPP_ORDER_NUMBER = '201155440552';
@@ -576,6 +673,38 @@ function addHeroSpecial4() {
       updateCartUI();
       showToast(`تمت إضافة ${item.name} (${item.price} ج.م) للسلة`);
     }
+
+
+    // الكونكاسيه
+let currentShikaho = { size: 'M', price: 450 };
+
+function selectShikahoSize(size, price, btn) {
+  currentShikaho = { size: size, price: price };
+  const badge = document.getElementById('shikaho-price-badge');
+  if (badge) badge.textContent = `${price} ج.م`;
+
+  document.querySelectorAll('.sh-btn').forEach(b => {
+    b.className = 'sh-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-white/15 bg-[#252525] text-gray-300';
+  });
+  btn.className = 'sh-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-[#FBC02D] bg-[#FBC02D] text-black';
+}
+
+function addHeroSpecial5() {
+  const item = {
+    id: 160,
+    name: 'شيكاغو',
+    size: currentShikaho.size,
+    price: currentShikaho.price
+  };
+  const existing = cart.find(c => c.id === item.id && c.size === item.size);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: item.id, name: item.name, size: item.size, price: item.price, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`تمت إضافة ${item.name} - ${item.size} (${item.price} ج.م) للسلة`);
+}
 
 
 
